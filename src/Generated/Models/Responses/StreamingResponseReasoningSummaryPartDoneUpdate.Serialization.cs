@@ -10,13 +10,13 @@ using OpenAI;
 
 namespace OpenAI.Responses
 {
-    internal partial class InternalResponseReasoningSummaryPartAddedEvent : StreamingResponseUpdate, IJsonModel<InternalResponseReasoningSummaryPartAddedEvent>
+    public partial class StreamingResponseReasoningSummaryPartDoneUpdate : StreamingResponseUpdate, IJsonModel<StreamingResponseReasoningSummaryPartDoneUpdate>
     {
-        internal InternalResponseReasoningSummaryPartAddedEvent() : this(InternalResponseStreamEventType.ResponseReasoningSummaryPartAdded, default, default, null, default, default, null)
+        internal StreamingResponseReasoningSummaryPartDoneUpdate() : this(InternalResponseStreamEventType.ResponseReasoningSummaryPartDone, default, default, null, default, default, null)
         {
         }
 
-        void IJsonModel<InternalResponseReasoningSummaryPartAddedEvent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<StreamingResponseReasoningSummaryPartDoneUpdate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             if (Patch.Contains("$"u8))
@@ -33,10 +33,10 @@ namespace OpenAI.Responses
 
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalResponseReasoningSummaryPartAddedEvent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StreamingResponseReasoningSummaryPartDoneUpdate>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(InternalResponseReasoningSummaryPartAddedEvent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(StreamingResponseReasoningSummaryPartDoneUpdate)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -65,20 +65,20 @@ namespace OpenAI.Responses
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         }
 
-        InternalResponseReasoningSummaryPartAddedEvent IJsonModel<InternalResponseReasoningSummaryPartAddedEvent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (InternalResponseReasoningSummaryPartAddedEvent)JsonModelCreateCore(ref reader, options);
+        StreamingResponseReasoningSummaryPartDoneUpdate IJsonModel<StreamingResponseReasoningSummaryPartDoneUpdate>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (StreamingResponseReasoningSummaryPartDoneUpdate)JsonModelCreateCore(ref reader, options);
 
         protected override StreamingResponseUpdate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalResponseReasoningSummaryPartAddedEvent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StreamingResponseReasoningSummaryPartDoneUpdate>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(InternalResponseReasoningSummaryPartAddedEvent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(StreamingResponseReasoningSummaryPartDoneUpdate)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeInternalResponseReasoningSummaryPartAddedEvent(document.RootElement, null, options);
+            return DeserializeStreamingResponseReasoningSummaryPartDoneUpdate(document.RootElement, null, options);
         }
 
-        internal static InternalResponseReasoningSummaryPartAddedEvent DeserializeInternalResponseReasoningSummaryPartAddedEvent(JsonElement element, BinaryData data, ModelReaderWriterOptions options)
+        internal static StreamingResponseReasoningSummaryPartDoneUpdate DeserializeStreamingResponseReasoningSummaryPartDoneUpdate(JsonElement element, BinaryData data, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -127,7 +127,7 @@ namespace OpenAI.Responses
                 }
                 patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
             }
-            return new InternalResponseReasoningSummaryPartAddedEvent(
+            return new StreamingResponseReasoningSummaryPartDoneUpdate(
                 kind,
                 sequenceNumber,
                 patch,
@@ -137,38 +137,38 @@ namespace OpenAI.Responses
                 part);
         }
 
-        BinaryData IPersistableModel<InternalResponseReasoningSummaryPartAddedEvent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<StreamingResponseReasoningSummaryPartDoneUpdate>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalResponseReasoningSummaryPartAddedEvent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StreamingResponseReasoningSummaryPartDoneUpdate>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, OpenAIContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(InternalResponseReasoningSummaryPartAddedEvent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(StreamingResponseReasoningSummaryPartDoneUpdate)} does not support writing '{options.Format}' format.");
             }
         }
 
-        InternalResponseReasoningSummaryPartAddedEvent IPersistableModel<InternalResponseReasoningSummaryPartAddedEvent>.Create(BinaryData data, ModelReaderWriterOptions options) => (InternalResponseReasoningSummaryPartAddedEvent)PersistableModelCreateCore(data, options);
+        StreamingResponseReasoningSummaryPartDoneUpdate IPersistableModel<StreamingResponseReasoningSummaryPartDoneUpdate>.Create(BinaryData data, ModelReaderWriterOptions options) => (StreamingResponseReasoningSummaryPartDoneUpdate)PersistableModelCreateCore(data, options);
 
         protected override StreamingResponseUpdate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalResponseReasoningSummaryPartAddedEvent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StreamingResponseReasoningSummaryPartDoneUpdate>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
-                    using (JsonDocument document = JsonDocument.Parse(data))
+                    using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeInternalResponseReasoningSummaryPartAddedEvent(document.RootElement, data, options);
+                        return DeserializeStreamingResponseReasoningSummaryPartDoneUpdate(document.RootElement, data, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(InternalResponseReasoningSummaryPartAddedEvent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(StreamingResponseReasoningSummaryPartDoneUpdate)} does not support reading '{options.Format}' format.");
             }
         }
 
-        string IPersistableModel<InternalResponseReasoningSummaryPartAddedEvent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<StreamingResponseReasoningSummaryPartDoneUpdate>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         private bool PropagateGet(ReadOnlySpan<byte> jsonPath, out JsonPatch.EncodedValue value)

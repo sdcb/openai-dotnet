@@ -3,26 +3,28 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
+using System.Diagnostics.CodeAnalysis;
 
 namespace OpenAI.Responses
 {
-    internal partial class InternalResponseReasoningSummaryTextDeltaEvent : StreamingResponseUpdate
+    [Experimental("OPENAI001")]
+    public partial class StreamingResponseReasoningSummaryTextDoneUpdate : StreamingResponseUpdate
     {
-        internal InternalResponseReasoningSummaryTextDeltaEvent(int sequenceNumber, string itemId, int outputIndex, int summaryIndex, string delta) : base(InternalResponseStreamEventType.ResponseReasoningSummaryTextDelta, sequenceNumber)
+        internal StreamingResponseReasoningSummaryTextDoneUpdate(int sequenceNumber, string itemId, int outputIndex, int summaryIndex, string text) : base(InternalResponseStreamEventType.ResponseReasoningSummaryTextDone, sequenceNumber)
         {
             ItemId = itemId;
             OutputIndex = outputIndex;
             SummaryIndex = summaryIndex;
-            Delta = delta;
+            Text = text;
         }
 
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
-        internal InternalResponseReasoningSummaryTextDeltaEvent(InternalResponseStreamEventType kind, int sequenceNumber, in JsonPatch patch, string itemId, int outputIndex, int summaryIndex, string delta) : base(kind, sequenceNumber, patch)
+        internal StreamingResponseReasoningSummaryTextDoneUpdate(InternalResponseStreamEventType kind, int sequenceNumber, in JsonPatch patch, string itemId, int outputIndex, int summaryIndex, string text) : base(kind, sequenceNumber, patch)
         {
             ItemId = itemId;
             OutputIndex = outputIndex;
             SummaryIndex = summaryIndex;
-            Delta = delta;
+            Text = text;
         }
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 
@@ -32,6 +34,6 @@ namespace OpenAI.Responses
 
         public int SummaryIndex { get; }
 
-        public string Delta { get; }
+        public string Text { get; }
     }
 }

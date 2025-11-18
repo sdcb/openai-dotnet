@@ -10,13 +10,13 @@ using OpenAI;
 
 namespace OpenAI.Responses
 {
-    internal partial class InternalResponseReasoningSummaryTextDeltaEvent : StreamingResponseUpdate, IJsonModel<InternalResponseReasoningSummaryTextDeltaEvent>
+    public partial class StreamingResponseReasoningTextDeltaUpdate : StreamingResponseUpdate, IJsonModel<StreamingResponseReasoningTextDeltaUpdate>
     {
-        internal InternalResponseReasoningSummaryTextDeltaEvent() : this(InternalResponseStreamEventType.ResponseReasoningSummaryTextDelta, default, default, null, default, default, null)
+        internal StreamingResponseReasoningTextDeltaUpdate() : this(InternalResponseStreamEventType.ResponseReasoningTextDelta, default, default, null, default, default, null)
         {
         }
 
-        void IJsonModel<InternalResponseReasoningSummaryTextDeltaEvent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<StreamingResponseReasoningTextDeltaUpdate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             if (Patch.Contains("$"u8))
@@ -33,10 +33,10 @@ namespace OpenAI.Responses
 
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalResponseReasoningSummaryTextDeltaEvent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StreamingResponseReasoningTextDeltaUpdate>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(InternalResponseReasoningSummaryTextDeltaEvent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(StreamingResponseReasoningTextDeltaUpdate)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -50,10 +50,10 @@ namespace OpenAI.Responses
                 writer.WritePropertyName("output_index"u8);
                 writer.WriteNumberValue(OutputIndex);
             }
-            if (!Patch.Contains("$.summary_index"u8))
+            if (!Patch.Contains("$.content_index"u8))
             {
-                writer.WritePropertyName("summary_index"u8);
-                writer.WriteNumberValue(SummaryIndex);
+                writer.WritePropertyName("content_index"u8);
+                writer.WriteNumberValue(ContentIndex);
             }
             if (!Patch.Contains("$.delta"u8))
             {
@@ -65,20 +65,20 @@ namespace OpenAI.Responses
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         }
 
-        InternalResponseReasoningSummaryTextDeltaEvent IJsonModel<InternalResponseReasoningSummaryTextDeltaEvent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (InternalResponseReasoningSummaryTextDeltaEvent)JsonModelCreateCore(ref reader, options);
+        StreamingResponseReasoningTextDeltaUpdate IJsonModel<StreamingResponseReasoningTextDeltaUpdate>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (StreamingResponseReasoningTextDeltaUpdate)JsonModelCreateCore(ref reader, options);
 
         protected override StreamingResponseUpdate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalResponseReasoningSummaryTextDeltaEvent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StreamingResponseReasoningTextDeltaUpdate>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(InternalResponseReasoningSummaryTextDeltaEvent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(StreamingResponseReasoningTextDeltaUpdate)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeInternalResponseReasoningSummaryTextDeltaEvent(document.RootElement, null, options);
+            return DeserializeStreamingResponseReasoningTextDeltaUpdate(document.RootElement, null, options);
         }
 
-        internal static InternalResponseReasoningSummaryTextDeltaEvent DeserializeInternalResponseReasoningSummaryTextDeltaEvent(JsonElement element, BinaryData data, ModelReaderWriterOptions options)
+        internal static StreamingResponseReasoningTextDeltaUpdate DeserializeStreamingResponseReasoningTextDeltaUpdate(JsonElement element, BinaryData data, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -91,7 +91,7 @@ namespace OpenAI.Responses
 #pragma warning restore SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             string itemId = default;
             int outputIndex = default;
-            int summaryIndex = default;
+            int contentIndex = default;
             string delta = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -115,9 +115,9 @@ namespace OpenAI.Responses
                     outputIndex = prop.Value.GetInt32();
                     continue;
                 }
-                if (prop.NameEquals("summary_index"u8))
+                if (prop.NameEquals("content_index"u8))
                 {
-                    summaryIndex = prop.Value.GetInt32();
+                    contentIndex = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("delta"u8))
@@ -127,47 +127,47 @@ namespace OpenAI.Responses
                 }
                 patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
             }
-            return new InternalResponseReasoningSummaryTextDeltaEvent(
+            return new StreamingResponseReasoningTextDeltaUpdate(
                 kind,
                 sequenceNumber,
                 patch,
                 itemId,
                 outputIndex,
-                summaryIndex,
+                contentIndex,
                 delta);
         }
 
-        BinaryData IPersistableModel<InternalResponseReasoningSummaryTextDeltaEvent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<StreamingResponseReasoningTextDeltaUpdate>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalResponseReasoningSummaryTextDeltaEvent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StreamingResponseReasoningTextDeltaUpdate>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, OpenAIContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(InternalResponseReasoningSummaryTextDeltaEvent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(StreamingResponseReasoningTextDeltaUpdate)} does not support writing '{options.Format}' format.");
             }
         }
 
-        InternalResponseReasoningSummaryTextDeltaEvent IPersistableModel<InternalResponseReasoningSummaryTextDeltaEvent>.Create(BinaryData data, ModelReaderWriterOptions options) => (InternalResponseReasoningSummaryTextDeltaEvent)PersistableModelCreateCore(data, options);
+        StreamingResponseReasoningTextDeltaUpdate IPersistableModel<StreamingResponseReasoningTextDeltaUpdate>.Create(BinaryData data, ModelReaderWriterOptions options) => (StreamingResponseReasoningTextDeltaUpdate)PersistableModelCreateCore(data, options);
 
         protected override StreamingResponseUpdate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalResponseReasoningSummaryTextDeltaEvent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StreamingResponseReasoningTextDeltaUpdate>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
-                    using (JsonDocument document = JsonDocument.Parse(data))
+                    using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeInternalResponseReasoningSummaryTextDeltaEvent(document.RootElement, data, options);
+                        return DeserializeStreamingResponseReasoningTextDeltaUpdate(document.RootElement, data, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(InternalResponseReasoningSummaryTextDeltaEvent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(StreamingResponseReasoningTextDeltaUpdate)} does not support reading '{options.Format}' format.");
             }
         }
 
-        string IPersistableModel<InternalResponseReasoningSummaryTextDeltaEvent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<StreamingResponseReasoningTextDeltaUpdate>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
     }
 }

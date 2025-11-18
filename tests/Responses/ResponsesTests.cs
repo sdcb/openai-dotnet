@@ -158,6 +158,36 @@ public partial class ResponsesTests : OpenAIRecordedTestBase
         Assert.That(message.Content[0].Kind, Is.EqualTo(ResponseContentPartKind.OutputText));
         Assert.That(message.Content[0].Text, Is.Not.Null.And.Not.Empty);
         Assert.That(message.Content[0].OutputTextAnnotations, Has.Count.GreaterThan(0));
+
+        Assert.That(response.Tools.FirstOrDefault(), Is.TypeOf<WebSearchTool>());
+    }
+
+    [RecordedTest]
+    public async Task WebSearchCallPreview()
+    {
+        OpenAIResponseClient client = GetTestClient();
+        OpenAIResponse response = await client.CreateResponseAsync(
+            "What was a positive news story from today?",
+            new ResponseCreationOptions()
+            {
+                Tools =
+                {
+                    ResponseTool.CreateWebSearchPreviewTool()
+                },
+                ToolChoice = ResponseToolChoice.CreateWebSearchChoice()
+            });
+
+        Assert.That(response.OutputItems, Has.Count.EqualTo(2));
+        Assert.That(response.OutputItems[0], Is.InstanceOf<WebSearchCallResponseItem>());
+        Assert.That(response.OutputItems[1], Is.InstanceOf<MessageResponseItem>());
+
+        MessageResponseItem message = (MessageResponseItem)response.OutputItems[1];
+        Assert.That(message.Content, Has.Count.GreaterThan(0));
+        Assert.That(message.Content[0].Kind, Is.EqualTo(ResponseContentPartKind.OutputText));
+        Assert.That(message.Content[0].Text, Is.Not.Null.And.Not.Empty);
+        Assert.That(message.Content[0].OutputTextAnnotations, Has.Count.GreaterThan(0));
+
+        Assert.That(response.Tools.FirstOrDefault(), Is.TypeOf<WebSearchPreviewTool>());
     }
 
     [RecordedTest]
@@ -255,6 +285,66 @@ public partial class ResponsesTests : OpenAIRecordedTestBase
     }
 
     [RecordedTest]
+    public async Task StreamingResponsesWithReasoningSummary()
+    {
+        OpenAIResponseClient client = GetTestClient("o3-mini");
+
+        ResponseCreationOptions options = new()
+        {
+            ReasoningOptions = new()
+            {
+                ReasoningSummaryVerbosity = ResponseReasoningSummaryVerbosity.Auto,
+                ReasoningEffortLevel = ResponseReasoningEffortLevel.High,
+            },
+            Instructions = "Perform reasoning over any questions asked by the user.",
+        };
+
+        List<ResponseItem> inputItems = [ResponseItem.CreateUserMessageItem("I’m visiting New York for 3 days and love food and art. What’s the best way to plan my trip?")];
+
+        var partsAdded = 0;
+        var partsDone = 0;
+        var inPart = false;
+
+        var receivedTextDelta = false;
+        var receivedTextDone = false;
+
+        List<string> reasoningTexts = [];
+        string finalOutput = null;
+
+        await foreach (StreamingResponseUpdate update in client.CreateResponseStreamingAsync(inputItems, options))
+        {
+            if (update is StreamingResponseReasoningSummaryPartAddedUpdate partAdded)
+            {
+                partsAdded++;
+                inPart = true;
+            }
+            else if (update is StreamingResponseReasoningSummaryPartDoneUpdate partDone)
+            {
+                partsDone++;
+                inPart = false;
+            }
+            else if (update is StreamingResponseReasoningSummaryTextDeltaUpdate textDelta)
+            {
+                receivedTextDelta = true;
+                reasoningTexts.Add(textDelta.Delta);
+            }
+            else if (update is StreamingResponseReasoningSummaryTextDoneUpdate textDone)
+            {
+                receivedTextDone = true;
+                finalOutput = textDone.Text;
+            }
+        }
+
+        Assert.That(partsAdded, Is.GreaterThanOrEqualTo(1), "No reasoning summary parts were added.");
+        Assert.That(partsDone, Is.EqualTo(partsAdded), "Parts added/done mismatch.");
+        Assert.That(receivedTextDelta, Is.True, "No reasoning summary text delta event received.");
+        Assert.That(receivedTextDone, Is.True, "No reasoning summary text done event received.");
+        Assert.That(reasoningTexts.Count, Is.GreaterThan(0), "No reasoning summary text accumulated.");
+        Assert.That(string.IsNullOrWhiteSpace(finalOutput), Is.False, "Final output text is empty.");
+        Assert.That(inPart, Is.False, "Ended while still inside a reasoning summary part.");
+    }
+
+    [RecordedTest]
     [TestCase("gpt-4o-mini")]
     [TestCase("computer-use-preview")]
     public async Task ResponsesHelloWorldWithTool(string model)
@@ -341,6 +431,35 @@ public partial class ResponsesTests : OpenAIRecordedTestBase
         Assert.That(reasoningItem.GetSummaryText(), Is.Not.Null.And.Not.Empty);
         Assert.That(reasoningItem.Id, Is.Not.Null.And.Not.Empty);
         Assert.That(messageItem.Content?.FirstOrDefault().Text, Has.Length.GreaterThan(0));
+    }
+
+    [RecordedTest]
+    public async Task ReasoningWithStoreDisabled()
+    {
+        OpenAIResponseClient client = GetTestClient("gpt-5-mini");
+
+        ResponseCreationOptions options = new()
+        {
+            StoredOutputEnabled = false,
+            IncludedProperties = { IncludedResponseProperty.ReasoningEncryptedContent }
+        };
+
+        // First turn.
+        List<ResponseItem> inputItems = [ResponseItem.CreateUserMessageItem("Hello, world!")];
+        OpenAIResponse response1 = await client.CreateResponseAsync(inputItems, options);
+        Assert.That(response1, Is.Not.Null);
+        Assert.That(response1.OutputItems.OfType<ReasoningResponseItem>().Any(), Is.True);
+
+        // Propagate the output items into the next turn.
+        inputItems.AddRange(response1.OutputItems);
+
+        // Add the next user input.
+        inputItems.Add(ResponseItem.CreateUserMessageItem("Say that again, but dramatically"));
+
+        // Second turn.
+        OpenAIResponse response2 = await client.CreateResponseAsync(inputItems, options);
+        Assert.That(response2, Is.Not.Null);
+        Assert.That(response2.GetOutputText(), Is.Not.Null.Or.Empty);
     }
 
     [RecordedTest]
