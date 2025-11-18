@@ -62,6 +62,7 @@
     </InternalsVisibleTo>
     <InternalsVisibleTo Include="Azure.AI.OpenAI" Condition="'$(Configuration)' == 'Unsigned'" />
     <InternalsVisibleTo Include="Chats.BE" />
+    <InternalsVisibleTo Include="LINQPadQuery" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
